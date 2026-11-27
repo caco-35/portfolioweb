@@ -1,66 +1,74 @@
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
 
-const ButtonPrimary = ({
-    href,
-    target = '_blank',
-    label,
-    icon,
-    classes }) => {
-  
-        if (href) {
-            return (
-                <a href={href} target={target}  className={"btn btn-primary " + classes}>{label} {icon ? <span className="material-symbols-rounded" aria-hidden="true">{icon}</span> : undefined}</a>
-            )}
-            else{
-                return(
-                    <button className={"btn btn-primary " + classes}>
-                        {label}
-                        {icon ? <span className="material-symbols-rounded" aria-hidden="true">{icon}</span> : undefined}
-                    </button>
-                )
-            }
-        }
+const BaseButton = ({
+  variantClass,
+  href,
+  target,
+  rel,
+  download,
+  label,
+  icon,
+  className = '',
+  type = 'button',
+  onClick,
+  disabled = false,
+}) => {
+  const classes = `btn ${variantClass} ${className}`.trim();
 
-ButtonPrimary.propTypes = {
-    label: PropTypes.string.isRequired,
-    href: PropTypes.string,
-    target: PropTypes.string,
-    icon: PropTypes.string,
-    classes: PropTypes.string
-}
+  if (href) {
+    const resolvedRel =
+      rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined);
 
-/**OUTLINE BUTTON */
+    return (
+      <a
+        href={href}
+        target={target}
+        rel={resolvedRel}
+        download={download}
+        className={classes}
+        onClick={onClick}
+      >
+        <span>{label}</span>
+        {icon}
+      </a>
+    );
+  }
 
-const ButtonOutline = ({
-    href,
-    target = '_self',
-    label,
-    icon,
-    classes }) => {
-  
-        if (href) {
-            return (
-                <a href={href} target={target} className={"btn btn-outline " + classes}>{label} {icon ? <span className="material-symbols-rounded" aria-hidden="true">{icon}</span> : undefined}</a>
-            )}
-            else{
-                return(
-                    <button className={"btn btn-outline " + classes}>
-                        {label}
-                        {icon ? <span className="material-symbols-rounded" aria-hidden="true">{icon}</span> : undefined}
-                    </button>
-                )
-            }
-        }
+  return (
+    <button
+      type={type}
+      className={classes}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      <span>{label}</span>
+      {icon}
+    </button>
+  );
+};
 
-ButtonOutline.propTypes = {
-    label: PropTypes.string.isRequired,
-    href: PropTypes.string,
-    target: PropTypes.string,
-    icon: PropTypes.string,
-    classes: PropTypes.string
-}
+BaseButton.propTypes = {
+  variantClass: PropTypes.string.isRequired,
+  href: PropTypes.string,
+  target: PropTypes.string,
+  rel: PropTypes.string,
+  download: PropTypes.oneOfType([PropTypes.bool, PropTypes.string]),
+  label: PropTypes.string.isRequired,
+  icon: PropTypes.node,
+  className: PropTypes.string,
+  type: PropTypes.oneOf(['button', 'submit', 'reset']),
+  onClick: PropTypes.func,
+  disabled: PropTypes.bool,
+};
 
-export {
-    ButtonPrimary,
-    ButtonOutline
-}
+export const ButtonPrimary = (props) => (
+  <BaseButton variantClass="btn-primary" {...props} />
+);
+
+export const ButtonOutline = (props) => (
+  <BaseButton variantClass="btn-outline" {...props} />
+);
+
+export const ButtonSecondary = (props) => (
+  <BaseButton variantClass="btn-secondary" {...props} />
+);

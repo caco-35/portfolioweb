@@ -1,52 +1,59 @@
-import bootstrap from "../assets/images/bootstrap.svg"
-import css3 from "../assets/images/css3.svg"
-import JavaScript from "../assets/images/javascript.svg"
-import nodeJS from "../assets/images/nodejs.svg"
-import ReactJS from "../assets/images/react.svg"
-import TailwindCSS from "../assets/images/tailwindcss.svg"
-import html5 from "../assets/images/html5.svg"
-import Jira from "../assets/images/jira.svg"
-import Sass from "../assets/images/sass.svg"
-
-const skillItem = [
-    { imgSrc: bootstrap, label: 'Bootstrap', desc: 'Design tool' },
-    { imgSrc: css3, label: 'CSS', desc: 'User Interface' },
-    { imgSrc: JavaScript, label: 'JavaScript', desc: 'Interaction' },
-    { imgSrc: nodeJS, label: 'NodeJS', desc: 'Web Server' },
-    { imgSrc: ReactJS, label: 'React', desc: 'Framework' },
-    { imgSrc: TailwindCSS, label: 'TailwindCSS', desc: 'User Interface' },
-    { imgSrc: html5, label: 'HTML5', desc: 'User Interface' },
-    { imgSrc: Jira, label: 'Jira', desc: 'Management' },
-    { imgSrc: Sass, label: 'Sass', desc: 'User Interface' }
-];
+import { skillGroups } from '../data/portfolioData';
 
 const Skill = () => {
   return (
-    <section className="section py-16 bg-white dark:bg-zinc-900 border-y border-zinc-200 dark:border-zinc-800">
-        <div className="container">
-            
-            <div className="flex flex-col items-center mb-12 reveal-up">
-                <h2 className="headline-2 text-center mb-4">Software & Skills</h2>
-                <p className="text-zinc-600 dark:text-zinc-400 max-w-xl text-center">
-                    Las herramientas que utilizo diariamente para construir soluciones digitales de alto rendimiento.
-                </p>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-4 reveal-up">
-                {
-                    skillItem.map(({imgSrc, label}) => (
-                        <div key={label} className="flex items-center gap-3 px-6 py-4 rounded-full border border-zinc-200 dark:border-zinc-800 bg-[#F2F2F2] dark:bg-zinc-950 hover:border-blue-600 dark:hover:border-blue-600 hover:-translate-y-1 transition-all">
-                            <figure className="w-6 h-6 flex items-center justify-center">
-                                <img src={imgSrc} alt={label} className="w-full h-full object-contain" />
-                            </figure>
-                            <span className="font-bold text-sm tracking-wide">{label}</span>
-                        </div>
-                    ))
-                }
-            </div>
+    <section
+      id="skills"
+      className="section bg-white dark:bg-zinc-900/60 border-y border-zinc-200 dark:border-zinc-800/80"
+    >
+      <div className="container">
+        <div className="flex flex-col items-center text-center mb-14 reveal-up">
+          <span className="eyebrow mb-3">Stack técnico</span>
+          <h2 className="headline-2 mb-4">Tecnologías y Herramientas</h2>
+          <p className="text-zinc-600 dark:text-zinc-400 max-w-xl text-base md:text-lg">
+            Las tecnologías con las que diseño, construyo y gestiono soluciones digitales modernas.
+          </p>
         </div>
-    </section>
-  )
-}
 
-export default Skill
+        <div className="space-y-10 max-w-5xl mx-auto">
+          {skillGroups.map(({ category, items }) => (
+            <div key={category} className="reveal-up">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 mb-4 text-center md:text-left">
+                {category}
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {items.map(({ imgSrc, label, desc }) => (
+                  <div
+                    key={label}
+                    className="group flex items-center gap-4 p-4 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-[#F4F4F5]/70 dark:bg-zinc-950/70 hover:border-blue-600 dark:hover:border-blue-500 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+                  >
+                    <figure className="w-12 h-12 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 flex items-center justify-center p-2.5 shrink-0 group-hover:scale-105 transition-transform">
+                      <img
+                        src={imgSrc}
+                        alt={label}
+                        width={28}
+                        height={28}
+                        loading="lazy"
+                        className="w-7 h-7 object-contain"
+                      />
+                    </figure>
+                    <div className="min-w-0">
+                      <p className="font-bold text-base text-zinc-950 dark:text-zinc-50 truncate">
+                        {label}
+                      </p>
+                      <p className="text-sm text-zinc-500 dark:text-zinc-400 truncate">
+                        {desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Skill;

@@ -1,51 +1,78 @@
-import { useState } from 'react';
-import logo from '../assets/images/logo.svg'
-
-/**Components */
+import { useEffect, useRef, useState } from 'react';
+import { profile } from '../data/portfolioData';
+import { BrandLogo, CloseIcon, MenuIcon } from './Icons';
 import Navbar from './Navbar';
 import ThemeToggle from './ThemeToggle';
 
-const Header = () => { 
+const Header = () => {
+  const [navOpen, setNavOpen] = useState(false);
+  const headerRef = useRef(null);
 
-    const [navOpen, setNavOpen] = useState(false);
+  useEffect(() => {
+    if (!navOpen) return;
 
-    return(
-        <header className='fixed top-0 left-0 w-full h-24 flex items-center z-40 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 transition-colors duration-300'>
-            <div className="container relative flex justify-between items-center w-full">
-                
-                {/* Left: Menu & Nav */}
-                <div className="flex items-center">
-                    <button className='menu-btn md:hidden' onClick={() => setNavOpen((prev) => !prev)}>
-                        <span className='material-symbols-rounded'>
-                            {navOpen ? 'close' : 'menu'}
-                        </span>
-                    </button>
-                    <div className="hidden md:block">
-                        <Navbar navOpen={navOpen}/>
-                    </div>
-                </div>
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setNavOpen(false);
+    };
 
-                {/* Center: Logo */}
-                <h1 className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center">
-                    <a href="/" className='logo flex items-center gap-2'>
-                        <img src={logo} width={40} height={40} alt="Carlos Cousté" className="dark:invert grayscale" />
-                    </a>
-                </h1>
+    const handleClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setNavOpen(false);
+      }
+    };
 
-                {/* Right: Actions */}
-                <div className="flex items-center gap-2 md:gap-4">
-                    <ThemeToggle />
-                    <a href="#contact" className='btn btn-secondary hidden md:flex hover:-translate-y-1 transition-transform'>Contactame</a>
-                </div>
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [navOpen]);
 
-                {/* Mobile Dropdown Navbar */}
-                <div className="md:hidden">
-                    <Navbar navOpen={navOpen}/>
-                </div>
+  return (
+    <header
+      ref={headerRef}
+      className="fixed top-0 left-0 w-full h-20 flex items-center z-40 bg-[#F4F4F5]/80 dark:bg-zinc-950/80 backdrop-blur-lg border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
+    >
+      <div className="container relative flex items-center justify-between gap-4 w-full">
+        {/* Marca */}
+        <a
+          href="#home"
+          className="flex items-center gap-2.5 text-zinc-950 dark:text-zinc-50 hover:opacity-85 transition-opacity shrink-0"
+          aria-label={`Ir al inicio — ${profile.name}`}
+          onClick={() => setNavOpen(false)}
+        >
+          <BrandLogo className="w-9 h-9" />
+          <span className="font-black text-lg tracking-wider uppercase">
+            {profile.shortName}
+          </span>
+        </a>
 
-            </div>
-        </header>
-    )
-}
+        {/* Navegación única (desktop pill + mobile dropdown) */}
+        <Navbar navOpen={navOpen} onClose={() => setNavOpen(false)} />
+
+        {/* Acciones */}
+        <div className="flex items-center gap-2 shrink-0">
+          <ThemeToggle />
+          <a
+            href="#contact"
+            className="btn btn-secondary hidden md:inline-flex h-10 px-5 text-xs"
+          >
+            Contáctame
+          </a>
+          <button
+            type="button"
+            className="icon-btn md:hidden"
+            onClick={() => setNavOpen((prev) => !prev)}
+            aria-label={navOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            aria-expanded={navOpen}
+          >
+            {navOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+};
 
 export default Header;
